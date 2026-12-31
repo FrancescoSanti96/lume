@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import 'models/season.dart';
 import 'pages/home_shell.dart';
+import 'providers/lume_provider.dart';
 
 void main() {
   runApp(const LumeApp());
@@ -21,13 +23,18 @@ class LumeApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final season = initialSeason ?? Season.current;
-
-    return MaterialApp(
-      title: 'Lume',
-      debugShowCheckedModeBanner: false,
-      theme: buildLumeTheme(season),
-      home: const HomeShell(),
+    return ChangeNotifierProvider(
+      create: (_) => LumeProvider(initialSeason: initialSeason),
+      child: Consumer<LumeProvider>(
+        builder: (context, lume, _) {
+          return MaterialApp(
+            title: 'Lume',
+            debugShowCheckedModeBanner: false,
+            theme: buildLumeTheme(lume.season),
+            home: const HomeShell(),
+          );
+        },
+      ),
     );
   }
 }
